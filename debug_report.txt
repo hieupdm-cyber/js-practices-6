@@ -1,0 +1,161 @@
+# 1. When did nothing
+--- BẮT ĐẦU XỬ LÝ DỮ LIỆU ---
+weather_dashboard.js:20 Đang xử lý: {id: 'S1', temp: 32.5, humidity: 80}
+weather_dashboard.js:21 Kiểu dữ liệu nhiệt độ: number
+weather_dashboard.js:22 Cảm biến S1: Nhiệt độ là 32.5°C
+weather_dashboard.js:19 Uncaught TypeError: Cannot read properties of null (reading 'toFixed')
+    at weather_dashboard.js:19:41
+    at Array.forEach (<anonymous>)
+    at processWeatherData (weather_dashboard.js:17:14)
+    at weather_dashboard.js:27:1
+
+# 2. Fix validation
+--- BẮT ĐẦU XỬ LÝ DỮ LIỆU ---
+weather_dashboard.js:21 Đang xử lý: {id: 'S1', temp: 32.5, humidity: 80}
+weather_dashboard.js:22 Kiểu dữ liệu nhiệt độ: number
+weather_dashboard.js:23 Cảm biến S1: Nhiệt độ là 32.5°C
+weather_dashboard.js:47 Uncaught Error: Invalid temperature value
+    at validateSensor (weather_dashboard.js:47:15)
+    at weather_dashboard.js:19:9
+    at Array.forEach (<anonymous>)
+    at processWeatherData (weather_dashboard.js:17:14)
+    at weather_dashboard.js:28:1
+validateSensor @ weather_dashboard.js:47
+(anonymous) @ weather_dashboard.js:19
+processWeatherData @ weather_dashboard.js:17
+(anonymous) @ weather_dashboard.js:28
+
+# 3. Add try catch in the loop
+--- BẮT ĐẦU XỬ LÝ DỮ LIỆU ---
+weather_dashboard.js:20 Đang xử lý: {id: 'S1', temp: 32.5, humidity: 80}
+weather_dashboard.js:21 Kiểu dữ liệu nhiệt độ: number
+weather_dashboard.js:22 Cảm biến S1: Nhiệt độ là 32.5°C
+weather_dashboard.js:24 Invalid temperature value
+weather_dashboard.js:20 Đang xử lý: {id: 'S3', temp: 35.1, humidity: 75}
+weather_dashboard.js:21 Kiểu dữ liệu nhiệt độ: number
+weather_dashboard.js:22 Cảm biến S3: Nhiệt độ là 35.1°C
+weather_dashboard.js:24 Invalid humidity value
+weather_dashboard.js:24 Invalid sensor
+weather_dashboard.js:20 Đang xử lý: {id: 'S5', temp: 28, humidity: 60}
+weather_dashboard.js:21 Kiểu dữ liệu nhiệt độ: number
+weather_dashboard.js:22 Cảm biến S5: Nhiệt độ là 28.0°C
+weather_dashboard.js:27 
+--- HOÀN THÀNH XỬ LÝ DỮ LIỆU ---
+
+# 4. update try catch, put console.log inside try catch
+--- BẮT ĐẦU XỬ LÝ DỮ LIỆU ---
+weather_dashboard.js:20 Đang xử lý: {id: 'S1', temp: 32.5, humidity: 80}
+weather_dashboard.js:21 Kiểu dữ liệu nhiệt độ: number
+weather_dashboard.js:22 Cảm biến S1: Nhiệt độ là 32.5°C
+weather_dashboard.js:26 --- HOÀN THÀNH XỬ LÝ DỮ LIỆU ---
+weather_dashboard.js:17 --- BẮT ĐẦU XỬ LÝ DỮ LIỆU ---
+weather_dashboard.js:24 Invalid temperature value
+(anonymous) @ weather_dashboard.js:24
+processWeatherData @ weather_dashboard.js:15
+(anonymous) @ weather_dashboard.js:31
+weather_dashboard.js:26 --- HOÀN THÀNH XỬ LÝ DỮ LIỆU ---
+weather_dashboard.js:17 --- BẮT ĐẦU XỬ LÝ DỮ LIỆU ---
+weather_dashboard.js:20 Đang xử lý: {id: 'S3', temp: 35.1, humidity: 75}
+weather_dashboard.js:21 Kiểu dữ liệu nhiệt độ: number
+weather_dashboard.js:22 Cảm biến S3: Nhiệt độ là 35.1°C
+weather_dashboard.js:26 --- HOÀN THÀNH XỬ LÝ DỮ LIỆU ---
+weather_dashboard.js:17 --- BẮT ĐẦU XỬ LÝ DỮ LIỆU ---
+weather_dashboard.js:24 Invalid humidity value
+(anonymous) @ weather_dashboard.js:24
+processWeatherData @ weather_dashboard.js:15
+(anonymous) @ weather_dashboard.js:31
+weather_dashboard.js:26 --- HOÀN THÀNH XỬ LÝ DỮ LIỆU ---
+weather_dashboard.js:17 --- BẮT ĐẦU XỬ LÝ DỮ LIỆU ---
+weather_dashboard.js:24 Invalid sensor
+(anonymous) @ weather_dashboard.js:24
+processWeatherData @ weather_dashboard.js:15
+(anonymous) @ weather_dashboard.js:31
+weather_dashboard.js:26 --- HOÀN THÀNH XỬ LÝ DỮ LIỆU ---
+weather_dashboard.js:17 --- BẮT ĐẦU XỬ LÝ DỮ LIỆU ---
+weather_dashboard.js:20 Đang xử lý: {id: 'S5', temp: 28, humidity: 60}
+weather_dashboard.js:21 Kiểu dữ liệu nhiệt độ: number
+weather_dashboard.js:22 Cảm biến S5: Nhiệt độ là 28.0°C
+weather_dashboard.js:26 --- HOÀN THÀNH XỬ LÝ DỮ LIỆU ---
+
+# 5. Sau khi stressTest
+--- BẮT ĐẦU XỬ LÝ DỮ LIỆU ---
+weather_dashboard.js:44 Đang xử lý: {id: 'S101', temp: 32.5, humidity: 80}
+weather_dashboard.js:45 Kiểu dữ liệu nhiệt độ: number
+weather_dashboard.js:46 Cảm biến S101: Nhiệt độ là 32.5°C
+weather_dashboard.js:49 Index 1: Invalid sensor null
+(anonymous) @ weather_dashboard.js:49
+processWeatherData @ weather_dashboard.js:40
+(anonymous) @ weather_dashboard.js:61
+weather_dashboard.js:49 Index 2: Invalid sensor []
+(anonymous) @ weather_dashboard.js:49
+processWeatherData @ weather_dashboard.js:40
+(anonymous) @ weather_dashboard.js:61
+weather_dashboard.js:49 Index 3: Invalid id {}
+(anonymous) @ weather_dashboard.js:49
+processWeatherData @ weather_dashboard.js:40
+(anonymous) @ weather_dashboard.js:61
+weather_dashboard.js:49 Index 4: Invalid sensor true
+(anonymous) @ weather_dashboard.js:49
+processWeatherData @ weather_dashboard.js:40
+(anonymous) @ weather_dashboard.js:61
+weather_dashboard.js:49 Index 5: Invalid sensor 12345
+(anonymous) @ weather_dashboard.js:49
+processWeatherData @ weather_dashboard.js:40
+(anonymous) @ weather_dashboard.js:61
+weather_dashboard.js:49 Index 6: Invalid sensor Corrupted sensor data
+(anonymous) @ weather_dashboard.js:49
+processWeatherData @ weather_dashboard.js:40
+(anonymous) @ weather_dashboard.js:61
+weather_dashboard.js:49 Index 7: Invalid id {temp: 30, humidity: 80}
+(anonymous) @ weather_dashboard.js:49
+processWeatherData @ weather_dashboard.js:40
+(anonymous) @ weather_dashboard.js:61
+weather_dashboard.js:49 Index 8: Invalid id {id: null, temp: 30, humidity: 80}
+(anonymous) @ weather_dashboard.js:49
+processWeatherData @ weather_dashboard.js:40
+(anonymous) @ weather_dashboard.js:61
+weather_dashboard.js:49 Index 9: Invalid id {id: 109, temp: 30, humidity: 80}
+(anonymous) @ weather_dashboard.js:49
+processWeatherData @ weather_dashboard.js:40
+(anonymous) @ weather_dashboard.js:61
+weather_dashboard.js:49 Index 10: Invalid id {id: '   ', temp: 30, humidity: 80}
+(anonymous) @ weather_dashboard.js:49
+processWeatherData @ weather_dashboard.js:40
+(anonymous) @ weather_dashboard.js:61
+weather_dashboard.js:49 Index 11: Invalid temperature value {id: 'S111', temp: '35', humidity: 80}
+(anonymous) @ weather_dashboard.js:49
+processWeatherData @ weather_dashboard.js:40
+(anonymous) @ weather_dashboard.js:61
+weather_dashboard.js:49 Index 12: Invalid temperature value {id: 'S112', temp: 'ba mươi lăm', humidity: 80}
+(anonymous) @ weather_dashboard.js:49
+processWeatherData @ weather_dashboard.js:40
+(anonymous) @ weather_dashboard.js:61
+weather_dashboard.js:49 Index 13: Invalid humidity value {id: 'S113', temp: 35}
+(anonymous) @ weather_dashboard.js:49
+processWeatherData @ weather_dashboard.js:40
+(anonymous) @ weather_dashboard.js:61
+weather_dashboard.js:49 Index 14: Invalid humidity value {id: 'S114', temp: 35, humidity: 150}
+(anonymous) @ weather_dashboard.js:49
+processWeatherData @ weather_dashboard.js:40
+(anonymous) @ weather_dashboard.js:61
+weather_dashboard.js:49 Index 15: Invalid humidity value {id: 'S115', temp: 35, humidity: -10}
+(anonymous) @ weather_dashboard.js:49
+processWeatherData @ weather_dashboard.js:40
+(anonymous) @ weather_dashboard.js:61
+weather_dashboard.js:49 Index 16: Invalid humidity value {id: 'S116', temp: 35, humidity: '80'}
+(anonymous) @ weather_dashboard.js:49
+processWeatherData @ weather_dashboard.js:40
+(anonymous) @ weather_dashboard.js:61
+weather_dashboard.js:44 Đang xử lý: {id: 'S117', temp: -15, humidity: 60}
+weather_dashboard.js:45 Kiểu dữ liệu nhiệt độ: number
+weather_dashboard.js:46 Cảm biến S117: Nhiệt độ là -15.0°C
+weather_dashboard.js:44 Đang xử lý: {id: 'S118', temp: 0, humidity: 0}
+weather_dashboard.js:45 Kiểu dữ liệu nhiệt độ: number
+weather_dashboard.js:46 Cảm biến S118: Nhiệt độ là 0.0°C
+weather_dashboard.js:44 Đang xử lý: {id: 'S119', temp: 40, humidity: 100}
+weather_dashboard.js:45 Kiểu dữ liệu nhiệt độ: number
+weather_dashboard.js:46 Cảm biến S119: Nhiệt độ là 40.0°C
+weather_dashboard.js:55 --- HOÀN THÀNH XỬ LÝ DỮ LIỆU ---
+weather_dashboard.js:56 Processed: 20/20
+weather_dashboard.js:57 Success: 4
+weather_dashboard.js:58 Failed: 16

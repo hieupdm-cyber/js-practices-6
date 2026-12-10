@@ -1,0 +1,23 @@
+
+[
+    { "id": "S101", "temp": 32.5, "humidity": 80 },
+    null,
+    [],
+    {},
+    true,
+    12345,
+    "Corrupted sensor data",
+    { "temp": 30, "humidity": 80 },
+    { "id": null, "temp": 30, "humidity": 80 },
+    { "id": 109, "temp": 30, "humidity": 80 },
+    { "id": "   ", "temp": 30, "humidity": 80 },
+    { "id": "S111", "temp": "35", "humidity": 80 },
+    { "id": "S112", "temp": "ba mươi lăm", "humidity": 80 },
+    { "id": "S113", "temp": 35 },
+    { "id": "S114", "temp": 35, "humidity": 150 },
+    { "id": "S115", "temp": 35, "humidity": -10 },
+    { "id": "S116", "temp": 35, "humidity": "80" },
+    { "id": "S117", "temp": -15, "humidity": 60 },
+    { "id": "S118", "temp": 0, "humidity": 0 },
+    { "id": "S119", "temp": 40, "humidity": 100 }
+]
