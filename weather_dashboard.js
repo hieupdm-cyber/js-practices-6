@@ -58,7 +58,7 @@ function processWeatherData(dataList) {
     console.log(`Failed: ${errorCount}`);
 }
 
-processWeatherData(stressTest);
+processWeatherData(sensorData);
 
 function validateSensor(sensor) {
     // 1. Validate object
